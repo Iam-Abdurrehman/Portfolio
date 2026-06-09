@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdur Rehman — Experience Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0F0D1A;
+    --ink-2: #2E2A3D;
+    --violet: #7B2FBE;
+    --violet-lite: #EDE3F9;
+    --coral: #FF4D6D;
+    --coral-lite: #FFE8ED;
+    --surface: #F7F5FF;
+    --white: #FFFFFF;
+    --muted: #6B6580;
+    --border: #E0DAF0;
+    --tag-bg: #EDE3F9;
+    --tag-txt: #5A1FA0;
+    --accent-line: #7B2FBE;
+    --sidebar-bg: #1A1030;
+    --sidebar-txt: #E8E0FF;
+    --sidebar-muted: #9B8FC2;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #EEEAF7;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 32px 16px;
+  }
+
+  .page {
+    width: 860px;
+    min-height: 1100px;
+    background: var(--white);
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 48px rgba(80,40,140,0.13);
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    background: var(--sidebar-bg);
+    padding: 40px 24px 40px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sidebar::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(123,47,190,0.25);
+  }
+
+  .sidebar::after {
+    content: '';
+    position: absolute;
+    bottom: 40px; left: -40px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(255,77,109,0.15);
+  }
+
+  .avatar-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .avatar {
+    width: 78px; height: 78px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7B2FBE, #FF4D6D);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px; font-weight: 700;
+    color: #fff;
+    margin-bottom: 12px;
+    letter-spacing: -1px;
+  }
+
+  .sidebar-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px; font-weight: 600;
+    color: var(--sidebar-txt);
+    text-align: center;
+    letter-spacing: 0.3px;
+  }
+
+  .sidebar-title {
+    font-size: 11px; font-weight: 400;
+    color: var(--sidebar-muted);
+    text-align: center;
+    margin-top: 3px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+  }
+
+  .s-section {
+    margin-bottom: 26px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .s-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--coral);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255,77,109,0.22);
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 11.5px;
+    color: var(--sidebar-muted);
+    line-height: 1.5;
+    word-break: break-all;
+  }
+
+  .contact-icon {
+    width: 15px; height: 15px;
+    fill: var(--sidebar-muted);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .tool-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .chip {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 10.5px;
+    font-weight: 500;
+    padding: 4px 9px;
+    border-radius: 4px;
+    letter-spacing: 0.2px;
+  }
+
+  .chip-core {
+    background: rgba(123,47,190,0.3);
+    color: #D5BCFC;
+    border: 1px solid rgba(123,47,190,0.45);
+  }
+
+  .chip-learning {
+    background: rgba(255,77,109,0.18);
+    color: #FFAABB;
+    border: 1px solid rgba(255,77,109,0.3);
+  }
+
+  .chip-beginner {
+    background: rgba(255,255,255,0.06);
+    color: var(--sidebar-muted);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .chip-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 8px;
+  }
+
+  .legend-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    color: var(--sidebar-muted);
+  }
+
+  .legend-dot {
+    width: 8px; height: 8px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .lang-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .lang-name {
+    font-size: 12px;
+    color: var(--sidebar-txt);
+    font-weight: 500;
+  }
+
+  .lang-level {
+    font-size: 10px;
+    color: var(--sidebar-muted);
+  }
+
+  .lang-bar {
+    height: 3px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 2px;
+    margin-top: 4px;
+    margin-bottom: 0;
+    overflow: hidden;
+  }
+
+  .lang-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #7B2FBE, #FF4D6D);
+  }
+
+  /* ── MAIN ── */
+  .main {
+    padding: 40px 36px 40px 36px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .main-header {
+    margin-bottom: 28px;
+    padding-bottom: 22px;
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .name-block {
+    margin-bottom: 6px;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -1.5px;
+    line-height: 1;
+  }
+
+  h1 span {
+    color: var(--violet);
+  }
+
+  .age-badge {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--violet);
+    background: var(--violet-lite);
+    padding: 3px 9px;
+    border-radius: 20px;
+    letter-spacing: 0.3px;
+  }
+
+  .tagline {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+    margin-top: 6px;
+    line-height: 1.55;
+    max-width: 480px;
+  }
+
+  .section {
+    margin-bottom: 26px;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .section-head h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--violet);
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Experience cards */
+  .exp-card {
+    display: grid;
+    grid-template-columns: 3px 1fr;
+    gap: 0 16px;
+    margin-bottom: 18px;
+  }
+
+  .exp-bar {
+    width: 3px;
+    border-radius: 2px;
+    background: var(--violet);
+  }
+
+  .exp-bar.informal {
+    background: var(--coral);
+  }
+
+  .exp-content {}
+
+  .exp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 3px;
+  }
+
+  .exp-role {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .exp-date {
+    font-size: 10.5px;
+    color: var(--muted);
+    font-weight: 400;
+    white-space: nowrap;
+    margin-left: 12px;
+    margin-top: 2px;
+  }
+
+  .exp-company {
+    font-size: 11.5px;
+    color: var(--violet);
+    font-weight: 500;
+    margin-bottom: 7px;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    padding: 0;
+  }
+
+  .exp-bullets li {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+    padding-left: 13px;
+    position: relative;
+    margin-bottom: 2px;
+  }
+
+  .exp-bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--coral);
+    font-size: 10px;
+    top: 3px;
+  }
+
+  /* Education */
+  .edu-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 14px 16px;
+    background: var(--surface);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  .edu-left h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+
+  .edu-inst {
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .edu-note {
+    font-size: 10.5px;
+    color: var(--coral);
+    font-style: italic;
+    margin-top: 5px;
+    max-width: 340px;
+    line-height: 1.45;
+  }
+
+  .edu-year {
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+    margin-left: 16px;
+    margin-top: 2px;
+  }
+
+  /* Profile */
+  .profile-text {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.75;
+    border-left: 3px solid var(--violet);
+    padding-left: 14px;
+  }
+
+  /* Strengths grid */
+  .strengths-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .strength-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+
+  .strength-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--violet);
+    flex-shrink: 0;
+  }
+
+  .strength-dot.c {
+    background: var(--coral);
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .page { box-shadow: none; border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="avatar-wrap">
+      <div class="avatar">AR</div>
+      <div class="sidebar-name">Abdur Rehman</div>
+      <div class="sidebar-title">Experience Designer</div>
+    </div>
+
+    <div class="s-section">
+      <div class="s-label">Contact</div>
+      <div class="contact-item">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#9B8FC2;width:14px;height:14px;flex-shrink:0;margin-top:2px">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+        </svg>
+        <span style="font-size:10.5px;color:#9B8FC2;word-break:break-all">iamabdurehmanrasheed@gmail.com</span>
+      </div>
+      <div class="contact-item">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#9B8FC2;width:14px;height:14px;flex-shrink:0;margin-top:2px">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+        </svg>
+        <span style="font-size:11px;color:#9B8FC2">Lahore, Pakistan</span>
+      </div>
+      <div class="contact-item" style="margin-top:4px">
+        <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#9B8FC2;width:14px;height:14px;flex-shrink:0;margin-top:2px">
+          <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+        </svg>
+        <span style="font-size:11px;color:#9B8FC2">Open to Remote Work</span>
+      </div>
+    </div>
+
+    <div class="s-section">
+      <div class="s-label">Design Tools</div>
+      <div class="tool-chips">
+        <span class="chip chip-core">Adobe Illustrator</span>
+        <span class="chip chip-core">Photoshop</span>
+        <span class="chip chip-core">InDesign</span>
+        <span class="chip chip-learning">Figma ↗</span>
+        <span class="chip chip-learning">Adobe XD ↗</span>
+        <span class="chip chip-beginner">Blender ●</span>
+        <span class="chip chip-beginner">Maya ●</span>
+      </div>
+      <div class="chip-legend" style="margin-top:10px">
+        <div class="legend-row">
+          <div class="legend-dot" style="background:rgba(123,47,190,0.5)"></div>
+          <span>Proficient</span>
+        </div>
+        <div class="legend-row">
+          <div class="legend-dot" style="background:rgba(255,77,109,0.5)"></div>
+          <span>Actively Learning</span>
+        </div>
+        <div class="legend-row">
+          <div class="legend-dot" style="background:rgba(255,255,255,0.15)"></div>
+          <span>Beginner / Exploring</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-section">
+      <div class="s-label">Specialisations</div>
+      <div style="display:flex;flex-direction:column;gap:5px">
+        <div style="font-size:11.5px;color:#D5BCFC;font-weight:500;padding:5px 0 5px 10px;border-left:2px solid #7B2FBE">Social Media Post Design</div>
+        <div style="font-size:11.5px;color:#D5BCFC;font-weight:500;padding:5px 0 5px 10px;border-left:2px solid #7B2FBE">Flat &amp; 2D Vector Design</div>
+        <div style="font-size:11.5px;color:#D5BCFC;font-weight:500;padding:5px 0 5px 10px;border-left:2px solid #7B2FBE">Brand Visual Identity</div>
+        <div style="font-size:11.5px;color:#FFAABB;font-weight:400;padding:5px 0 5px 10px;border-left:2px solid rgba(255,77,109,0.5)">UI/UX Design (Learning)</div>
+        <div style="font-size:11.5px;color:#9B8FC2;font-weight:400;padding:5px 0 5px 10px;border-left:2px solid rgba(255,255,255,0.1)">3D Modelling (Exploring)</div>
+      </div>
+    </div>
+
+    <div class="s-section">
+      <div class="s-label">Languages</div>
+      <div style="margin-bottom:10px">
+        <div class="lang-item">
+          <span class="lang-name">Urdu</span>
+          <span class="lang-level">Native</span>
+        </div>
+        <div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div>
+      </div>
+      <div>
+        <div class="lang-item">
+          <span class="lang-name">English</span>
+          <span class="lang-level">Professional</span>
+        </div>
+        <div class="lang-bar"><div class="lang-fill" style="width:80%"></div></div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <div class="main-header">
+      <div class="name-block">
+        <h1>Abdur <span>Rehman</span></h1>
+        <span class="age-badge">21 yrs</span>
+      </div>
+      <p class="tagline">A self-driven visual designer with 2+ years crafting social media content, flat/2D illustrations, and brand collateral — currently expanding into UI/UX and interactive design.</p>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="section">
+      <div class="section-head">
+        <h2>Profile</h2>
+        <div class="section-line"></div>
+      </div>
+      <p class="profile-text">
+        I am a graphic and experience designer with a strong foundation in Adobe's creative suite, specialising in post design, 2D illustration, and visual communication. My client work — sourced through referrals and local networks — has given me real-world exposure to briefs, deadlines, and iterative feedback. I am actively transitioning into UI/UX, approaching it with the same visual rigour I've built in print and social design. My Software Engineering studies complement this direction by sharpening my understanding of product logic, system thinking, and the technical constraints that shape effective design.
+      </p>
+    </div>
+
+    <!-- EXPERIENCE -->
+    <div class="section">
+      <div class="section-head">
+        <h2>Experience</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-bar"></div>
+        <div class="exp-content">
+          <div class="exp-top">
+            <div class="exp-role">Graphic Designer</div>
+            <span class="exp-date">Aug 2024 – Jan 2025 · 5 months</span>
+          </div>
+          <div class="exp-company">Lofty Rankers — BPO Company</div>
+          <ul class="exp-bullets">
+            <li>Produced social media visuals, promotional content, and branded collateral within the company's digital marketing workflow</li>
+            <li>Collaborated with internal teams on design briefs, iterating based on feedback to meet client-ready standards</li>
+            <li>Maintained consistent brand voice across multiple client accounts simultaneously</li>
+            <li>First formal role — reinforced professional communication, project management discipline, and deadline adherence</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-bar informal"></div>
+        <div class="exp-content">
+          <div class="exp-top">
+            <div class="exp-role">Freelance Visual Designer</div>
+            <span class="exp-date">2022 – Present · ~2 years</span>
+          </div>
+          <div class="exp-company">Independent · Referral-Based Clients, Lahore</div>
+          <ul class="exp-bullets">
+            <li>Delivered social media post designs, flat 2D illustrations, and print-ready graphics for a range of local clients across various intervals</li>
+            <li>Managed full project lifecycle independently — from initial brief and concept to final delivery and revisions</li>
+            <li>Built a referral-driven client base through quality output and direct communication</li>
+            <li>Developed hands-on proficiency in Adobe Illustrator, Photoshop, and InDesign through applied client work</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- EDUCATION -->
+    <div class="section">
+      <div class="section-head">
+        <h2>Education</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-left">
+          <h3>Bachelor of Science — Software Engineering</h3>
+          <div class="edu-inst">Virtual University of Pakistan</div>
+          <div class="edu-note">
+            Studying SE broadens my design perspective — I understand product systems, development constraints, and interaction logic, making me a stronger collaborator between design and engineering teams.
+          </div>
+        </div>
+        <div class="edu-year">Ongoing</div>
+      </div>
+    </div>
+
+    <!-- STRENGTHS -->
+    <div class="section">
+      <div class="section-head">
+        <h2>Core Strengths</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="strengths-grid">
+        <div class="strength-item"><div class="strength-dot"></div> Visual Hierarchy &amp; Composition</div>
+        <div class="strength-item"><div class="strength-dot c"></div> Client Communication</div>
+        <div class="strength-item"><div class="strength-dot"></div> Brand Consistency</div>
+        <div class="strength-item"><div class="strength-dot c"></div> Self-Directed Learning</div>
+        <div class="strength-item"><div class="strength-dot"></div> Print &amp; Digital Output</div>
+        <div class="strength-item"><div class="strength-dot c"></div> Adaptability to Brief</div>
+      </div>
+    </div>
+
+    <!-- FOOTER NOTE -->
+    <div style="margin-top:auto;padding-top:20px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:10px;color:#B0A8CC;font-style:italic">References and portfolio available on request</span>
+      <span style="font-size:10px;color:#B0A8CC">iamabdurehmanrasheed@gmail.com</span>
+    </div>
+
+  </main>
+</div>
+</body>
+</html>
